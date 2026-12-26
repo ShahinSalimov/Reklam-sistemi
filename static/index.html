@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111318">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<title>Reklam Studio</title>
+</head>
+<body>
+<header>
+  <span class="brand"><img src="logo.svg" alt="" width="34" height="34">Reklam Studio</span>
+  <span><button id="install" type="button"></button> <button id="lang" type="button"></button></span>
+</header>
+<main id="view"></main>
+<div id="toast" role="status"></div>
+<nav>
+  <button data-tab="new">Yeni video</button>
+  <button data-tab="list">Videolar</button>
+  <button data-tab="orders">Sifarişlər</button>
+  <button data-tab="clients">Müştərilər</button>
+  <button data-tab="triggers">Açar sözlər</button>
+</nav>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
