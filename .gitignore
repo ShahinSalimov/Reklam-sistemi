@@ -1,3 +1,7 @@
 data/
 __pycache__/
 .pytest_cache/
+.password
+DEVET-LINKI.txt
+server.log
+.models/

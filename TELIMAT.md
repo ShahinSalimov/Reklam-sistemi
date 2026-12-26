@@ -27,3 +27,12 @@ iPhone-da ikon ilk açılanda parol bir dəfə soruşula bilər.
 - Ünvan açılmır: 4-cü addımdakı portları yoxlayın, 15 dəqiqə gözləyin.
 - Serverdə qeyd faylı: /var/log/reklam-setup.log
 - Yeniləmə: cd /opt/studio && git pull && docker build -t studio . ; sonra konteyneri yenidən yaradın (data qalır).
+
+## Pulsuz variant: GitHub Codespaces (sınaq üçün)
+1. Telefonda Chrome ilə repository-ni açın, "Code" > "Codespaces" > "..." > "New with options", Machine type: 4-core, "Create codespace".
+2. İlk dəfə 5-10 dəqiqə gözləyin. DEVET-LINKI.txt faylı açılacaq: içindəki link sistemə girişdir.
+3. "Ports" bölməsində 8000 portunun "Visibility" dəyəri "Public" olmalıdır (deyilsə, əl ilə dəyişin).
+4. İşi bitirəndə github.com/codespaces səhifəsində "Stop codespace" edin, yoxsa pulsuz saatlar xərclənir.
+5. Növbəti dəfə həmin codespace-i açın: link dəyişmir.
+
+Limit: ayda 120 core-saat (4-core maşında 30 saat). 30 dəqiqə istifadə olunmasa, dayanır və link işləmir.
