@@ -8,7 +8,11 @@
 5. 10-15 dəqiqə sonra https://IP-tire-ilə.sslip.io ünvanını açın (1.2.3.4 -> https://1-2-3-4.sslip.io).
 
 ## B. Telefona qurmaq (hər istifadəçi)
-Ünvanı açın, parolu yazın (istifadəçi adı istənilən söz), yuxarıdakı "Quraşdır" düyməsinə toxunun.
+Sizə göndərilən linki açın və yuxarıdakı "Quraşdır" düyməsinə toxunun. Başqa heç nə lazım deyil.
+
+Sistemin sahibi linki belə hazırlayır: https://ÜNVAN/?key=PAROL (parolda yalnız hərf, rəqəm və tire olsun).
+Bu linkə sahib olan hər kəs sistemə girə bilər, ona görə onu yalnız etibar etdiyiniz adama göndərin.
+iPhone-da ikon ilk açılanda parol bir dəfə soruşula bilər.
 
 ## C. Gündəlik iş
 1. Müştərilər: ad, deyiliş formaları, loqo (bir dəfə).

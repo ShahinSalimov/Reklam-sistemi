@@ -1,5 +1,6 @@
 """API: yükləmə, müştərilər, trigger-lər, layihələr, render."""
 import base64
+import hashlib
 import json
 import os
 import queue
@@ -12,7 +13,7 @@ import uuid
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request, UploadFile
-from fastapi.responses import FileResponse, Response
+from fastapi.responses import FileResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from PIL import Image
 
@@ -142,16 +143,34 @@ for stale in all_("project"):  # server yenidən başlayanda yarımçıq işlər
         put("project", {**stale, "status": "error", "error": "Server yenidən başladı, təkrar cəhd edin"})
 
 
+# quraşdırma üçün lazım olan fayllar: brauzer onları parolsuz istəyir, içlərində məlumat yoxdur
+PUBLIC = {"/manifest.json", "/icon.png", "/icon-192.png", "/logo.svg"}
+
+
+def same(a, b):
+    return secrets.compare_digest(a.encode(), b.encode())
+
+
 @app.middleware("http")
 async def auth(request: Request, call_next):
     password = os.getenv("APP_PASSWORD")
-    if password:
-        try:
-            given = base64.b64decode(request.headers.get("authorization", "")[6:]).decode().split(":", 1)[1]
-        except Exception:
-            given = ""
-        if not secrets.compare_digest(given.encode(), password.encode()):
-            return Response(status_code=401, headers={"WWW-Authenticate": 'Basic realm="Reklam Studio"'})
+    if not password or request.url.path in PUBLIC:
+        return await call_next(request)
+    token = hashlib.sha256(("studio:" + password).encode()).hexdigest()
+    key = request.query_params.get("key")
+    if key and request.url.path == "/" and same(key, password):  # dəvət linki
+        response = RedirectResponse("/", status_code=303)
+        response.set_cookie("studio", token, max_age=365 * 86400, httponly=True, samesite="lax",
+                            secure=request.url.scheme == "https" or request.headers.get("x-forwarded-proto") == "https")
+        return response
+    if same(request.cookies.get("studio", ""), token):
+        return await call_next(request)
+    try:
+        given = base64.b64decode(request.headers.get("authorization", "")[6:]).decode().split(":", 1)[1]
+    except Exception:
+        given = ""
+    if not same(given, password):
+        return Response(status_code=401, headers={"WWW-Authenticate": 'Basic realm="Reklam Studio"'})
     return await call_next(request)
 
 
